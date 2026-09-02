@@ -288,8 +288,14 @@
       background: var(--surface);
       transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
     }
-    .project-card:first-child { grid-column: span 7; }
-    .project-card:nth-child(2) { grid-column: span 5; }
+    .project-card-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: 32px;
+      align-items: center;
+      min-height: 0;
+    }
     .project-card:hover {
       transform: translateY(-7px);
       border-color: rgba(69, 230, 208, .4);
@@ -328,6 +334,92 @@
       border-radius: 8px;
     }
     .project-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .project-card-featured .project-content { margin-top: 0; }
+    .project-card-featured .project-number { display: block; margin-bottom: 16px; }
+    .project-card-featured .project-icon { width: 120px; height: 120px; right: -16px; top: -16px; }
+    .project-card-featured .project-icon svg { width: 48px; height: 48px; }
+    .project-demo {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #07111f;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+    }
+    .project-demo video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .project-demo::after {
+      content: "▶";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--night);
+      font-size: 1.1rem;
+      background: linear-gradient(180deg, transparent 40%, rgba(7,17,31,.45));
+      pointer-events: none;
+    }
+    .project-demo::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 10px 30px rgba(69,230,208,.28);
+      pointer-events: none;
+    }
+    .demo-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(4, 10, 18, .82);
+      backdrop-filter: blur(10px);
+    }
+    .video-modal.open { display: flex; }
+    .video-modal-inner {
+      width: min(100%, 960px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #07111f;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+    .video-modal-inner video { display: block; width: 100%; }
+    .video-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      color: var(--white);
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
     .text-link {
       display: inline-flex;
       align-items: center;
@@ -335,6 +427,21 @@
       font-weight: 700;
       font-size: .9rem;
       transition: gap .2s, color .2s;
+    }
+    button.text-link {
+      padding: 0;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
     .text-link:hover { gap: 11px; color: var(--cyan); }
     .internal-badge { display: inline-flex; color: var(--muted); font-size: .84rem; }
@@ -466,7 +573,8 @@
     @media (max-width: 900px) {
       .hero-layout { grid-template-columns: 1fr; }
       .hero-card { width: min(100%, 390px); justify-self: center; margin-top: 15px; }
-      .project-card, .project-card:first-child, .project-card:nth-child(2), .project-card:nth-child(n+5) { grid-column: span 12; }
+      .project-card, .project-card-featured, .project-card:nth-child(n+5) { grid-column: span 12; }
+      .project-card-featured { grid-template-columns: 1fr; gap: 22px; }
       .experience-layout { grid-template-columns: 1fr; gap: 55px; }
       .skills-layout { grid-template-columns: 1fr; gap: 45px; }
       .skill-intro { position: static; }
@@ -574,19 +682,22 @@
         </div>
 
         <div class="projects-grid">
-          <article class="project-card reveal">
-            <span class="project-number">01 — PRODUCTION</span>
-            <div class="project-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 17h16M6 17 8 7h8l2 10M9 10h6M12 7V3m-3 2 3-2 3 2"/></svg>
+          <article class="project-card project-card-featured reveal">
+            <div class="project-demo">
+              <video id="gaalgui-preview" src="videos/gaalgui.mp4" muted playsinline preload="metadata"></video>
             </div>
             <div class="project-content">
+              <span class="project-number">01 — DÉMO VIDÉO</span>
+              <div class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 17h16M6 17 8 7h8l2 10M9 10h6M12 7V3m-3 2 3-2 3 2"/></svg>
+              </div>
               <h3>Gaalgui</h3>
               <p class="project-subtitle">Gestion des plaintes maritimes</p>
               <p>Une plateforme métier qui permet aux marins de déposer leurs plaintes et aux équipes de l'ANAM de les traiter de bout en bout. Déployée et utilisée en production.</p>
+              <p class="demo-note">Le site public est temporairement indisponible. La vidéo montre le parcours de l'application.</p>
               <div class="tags"><span class="tag">Angular</span><span class="tag">NestJS</span><span class="tag">API REST</span><span class="tag">Déploiement Coolify</span></div>
               <div class="project-links">
-                <a class="text-link" href="https://gaalgui.sn/" target="_blank" rel="noopener">Voir l'application <span>↗</span></a>
-                <a class="text-link" href="https://gaalgui.sn/login-admin" target="_blank" rel="noopener">Administration <span>↗</span></a>
+                <button class="text-link" type="button" id="open-gaalgui-demo">Voir la démo <span>↗</span></button>
               </div>
             </div>
           </article>
@@ -795,6 +906,14 @@
     </section>
   </main>
 
+  <div class="video-modal" id="gaalgui-modal" role="dialog" aria-modal="true" aria-labelledby="gaalgui-demo-title" hidden>
+    <button class="video-modal-close" type="button" id="close-gaalgui-demo" aria-label="Fermer la démo">×</button>
+    <div class="video-modal-inner">
+      <p id="gaalgui-demo-title" class="visually-hidden">Démo vidéo de Gaalgui</p>
+      <video id="gaalgui-modal-video" src="videos/gaalgui.mp4" controls playsinline></video>
+    </div>
+  </div>
+
   <footer>
     <div class="container footer-inner">
       <p>© <span id="year"></span> Fatim Seck. Tous droits réservés.</p>
@@ -840,6 +959,36 @@
 
     document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const modal = document.getElementById('gaalgui-modal');
+    const preview = document.getElementById('gaalgui-preview');
+    const modalVideo = document.getElementById('gaalgui-modal-video');
+    const openDemo = document.getElementById('open-gaalgui-demo');
+    const closeDemo = document.getElementById('close-gaalgui-demo');
+
+    function openGaalguiDemo() {
+      modal.hidden = false;
+      modal.classList.add('open');
+      preview.pause();
+      modalVideo.currentTime = 0;
+      modalVideo.play().catch(() => {});
+    }
+
+    function closeGaalguiDemo() {
+      modal.classList.remove('open');
+      modal.hidden = true;
+      modalVideo.pause();
+    }
+
+    openDemo.addEventListener('click', openGaalguiDemo);
+    preview.addEventListener('click', openGaalguiDemo);
+    closeDemo.addEventListener('click', closeGaalguiDemo);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeGaalguiDemo();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) closeGaalguiDemo();
+    });
   </script>
 </body>
 </html>
